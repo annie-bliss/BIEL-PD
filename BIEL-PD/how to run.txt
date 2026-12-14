@@ -1,0 +1,23 @@
+BIEL-PD - LOCAL SETUP (Windows PowerShell)
+
+1. BACKEND - terminal 1
+cd "C:\Users\admin\Downloads\BIEL-PD-v2\BIEL-PD\backend"
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+
+
+2. FRONTEND - terminal 2
+cd "C:\Users\admin\Downloads\BIEL-PD-v2\BIEL-PD\frontend"
+npm install
+npm run dev
+
+Open http://localhost:5173/   (API docs: http://127.0.0.1:8000/docs)
+
+3. TESTS (from the BIEL-PD folder)
+python -m pytest backend/tests -q
+
+Check a Link: scores the address with the BIEL-PD URL risk engine and, if "inspect the page"
+is on, opens the page safely (no scripts, no cookies, private/internal addresses refused).
+The trained research models are demonstrated separately on a stored dataset example.
